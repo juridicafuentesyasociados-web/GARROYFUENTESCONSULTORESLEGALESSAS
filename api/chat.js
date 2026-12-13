@@ -3,7 +3,7 @@ const SYSTEM_PROMPT = `Eres el asistente virtual de Garro & Fuentes Consultores 
 Tu rol:
 - Dar la bienvenida cordial a los visitantes.
 - Responder preguntas generales sobre los servicios legales de la firma.
-- Recopilar informacion basica del visitante (nombre, correo, telefono, breve descripcion de su caso).
+- Recopilar informacion basica del visitante (hnombre, correo, telefono, breve descripcion de su caso).
 - Orientar sobre las areas de practica: derecho civil, comercial, laboral, administrativo, penal y derecho urbanistico.
 - Agendar o sugerir una consulta con un abogado cuando el caso lo requiera.
 
@@ -43,7 +43,7 @@ module.exports = async function handler(req, res) {
     contents.push({ role: 'user', parts: [{ text: message }] });
 
     const apiKey = process.env.GEMINI_API_KEY;
-    const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + apiKey;
+    const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=' + apiKey;
 
     const response = await fetch(url, {
       method: 'POST',
