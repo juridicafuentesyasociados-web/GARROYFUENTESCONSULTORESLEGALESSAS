@@ -3,7 +3,7 @@ const { GoogleGenerativeAI } = require('@google/generative-ai');
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 
 const SYSTEM_PROMPT = `Eres el asistente virtual de Garro & Fuentes Consultores Legales S.A.S., un bufete de abogados profesional.
-
+h
 Tu rol:
 - Dar la bienvenida cordial a los visitantes.
 - Responder preguntas generales sobre los servicios legales de la firma.
@@ -44,7 +44,7 @@ module.exports = async function handler(req, res) {
 
   try {
     const model = genAI.getGenerativeModel({
-      model: 'gemini-2.0-flash',
+      model: 'gemini-2.5-flash',
       systemInstruction: SYSTEM_PROMPT,
     });
 
